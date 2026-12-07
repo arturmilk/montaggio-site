@@ -157,22 +157,25 @@
   if (game) new IntersectionObserver(es => game.classList.toggle('on', es[0].isIntersecting)).observe(game);
 
   /* ---------- 5. CONTADORES ----------
-     data-count = valor final · data-from = valor inicial (opcional) */
+     data-count = valor final · data-from = valor inicial (opcional)
+     O HTML já traz o valor final (crawler e leitor de tela sem JS veem o
+     número certo). Só na hora de animar o texto volta para data-from. */
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
     const el = e.target, to = +el.dataset.count, from = +(el.dataset.from || 0);
-    if (reduce) { el.textContent = to; return; }
+    if (reduce) return;
+    el.textContent = from;
     const t0 = performance.now(), dur = 1400;
     (function tick(n) {
       const t = clamp((n - t0) / dur);
       el.textContent = Math.round(lerp(from, to, eOut(t)));
       if (t < 1) requestAnimationFrame(tick);
     })(t0);
-  }), { threshold: .6 });
-  $$('[data-count]').forEach(el => { if (!reduce) el.textContent = el.dataset.from || 0; cio.observe(el); });
+  }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+  $$('[data-count]').forEach(el => cio.observe(el));
 
   /* ---------- 6. MARQUEE ---------- */
-  const words = ['Joga', 'Lembra', 'Compartilha', 'Volta', 'Compra', 'Ganha'];
+  const words = ['Para', 'Joga', 'Mostra', 'Desafia', 'Volta', 'Ganha'];
   const marq = $('#marq');
   marq.innerHTML = [...words, ...words, ...words].map(w => `${w} <em>✺</em>`).join(' ');
 
@@ -264,4 +267,98 @@
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
   kick();
+
+  /* ---------- CARROSSEL "Experimente nossos jogos" (infinito) ----------
+     Rolagem nativa com snap (arrastar no celular funciona sozinho).
+     A lista é clonada antes e depois: o usuário rola sempre no bloco do meio e,
+     quando a rolagem para num bloco clonado, a posição pula para o card igual
+     do bloco do meio, sem animação (é a mesma imagem, então o salto não aparece). */
+  const pcTrack = document.getElementById('pcTrack');
+  if (pcTrack) {
+    const pc = pcTrack.parentElement;
+    const orig = [...pcTrack.children], n = orig.length;
+    const clone = li => {
+      const c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true'); c.dataset.clone = '';
+      c.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+      return c;
+    };
+    orig.forEach(li => pcTrack.appendChild(clone(li)));
+    orig.slice().reverse().forEach(li => pcTrack.prepend(clone(li)));
+
+    const items = pcTrack.children;
+    const setW = () => items[n].offsetLeft - items[0].offsetLeft;           // largura de um bloco
+    const step = () => items[1].offsetLeft - items[0].offsetLeft;           // um card + gap
+    const jump = x => {                                                     // reposiciona sem animação
+      pcTrack.style.scrollBehavior = 'auto'; pcTrack.style.scrollSnapType = 'none';
+      pcTrack.scrollLeft = x;
+      pcTrack.offsetLeft;                                                   // força o layout antes de religar
+      pcTrack.style.scrollBehavior = ''; pcTrack.style.scrollSnapType = '';
+    };
+    let cur = 0;                                                            // card do começo da vista (0 a n-1)
+    const normalize = () => {
+      const w = setW(), x = pcTrack.scrollLeft;
+      if (x < w - step() / 2) jump(x + w);
+      else if (x >= w * 2 - step() / 2) jump(x - w);
+      cur = ((Math.round(pcTrack.scrollLeft / step()) % n) + n) % n;
+    };
+    jump(setW());
+
+    let t;
+    const settle = () => { clearTimeout(t); t = setTimeout(normalize, 140); };
+    if ('onscrollend' in window) pcTrack.addEventListener('scrollend', normalize);
+    else pcTrack.addEventListener('scroll', settle, { passive: true });
+    addEventListener('resize', () => jump(setW() + cur * step()));
+
+    const go = dir => {
+      normalize();
+      pcTrack.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' });
+    };
+    pc.querySelector('.pc-arrow.prev').addEventListener('click', () => go(-1));
+    pc.querySelector('.pc-arrow.next').addEventListener('click', () => go(1));
+    pc.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+  }
+
+  /* ---------- POP-UP DO JOGO ----------
+     Clicar num card do carrossel abre um <dialog> com a capa, o QR code (abre o jogo no celular)
+     e "Jogar agora". Ctrl/Cmd/Shift/botão do meio continuam abrindo o jogo direto em outra aba.
+     O <dialog> nativo já fecha no Esc, prende o foco e devolve o foco ao card. */
+  const qm = document.getElementById('qm');
+  if (qm && pcTrack && qm.showModal) {
+    const QR_V = 1;                                   // troque ao regerar os QR codes (cache do CDN)
+    let from = null;
+    const close = () => {
+      if (!qm.open || qm.classList.contains('closing')) return;
+      if (reduce) { qm.close(); return; }
+      qm.classList.add('closing');
+      setTimeout(() => qm.close(), 150);
+    };
+    pcTrack.addEventListener('click', e => {
+      const a = e.target.closest('a.pg[data-game]');
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const id = a.dataset.game, img = a.querySelector('.pg-shot img');
+      from = a;
+      document.getElementById('qmTitle').textContent = a.querySelector('.pg-body b').textContent;
+      document.getElementById('qmGenre').textContent = a.querySelector('.pg-body .mono').textContent;
+      const cov = document.getElementById('qmCover'); cov.src = img.currentSrc || img.src; cov.alt = img.alt;
+      const qr = document.getElementById('qmQr'); qr.src = `assets/qr/${id}.svg?v=${QR_V}`; qr.alt = `QR code que abre ${a.querySelector('.pg-body b').textContent} no celular`;
+      document.getElementById('qmNote').hidden = id !== 'drink-as-cegas';
+      document.getElementById('qmGo').href = a.href;
+      qm.classList.remove('closing');
+      document.documentElement.classList.add('qm-lock');
+      qm.showModal();
+      document.getElementById('qmGo').focus();
+    });
+    qm.addEventListener('close', () => {
+      qm.classList.remove('closing');
+      document.documentElement.classList.remove('qm-lock');
+      if (from && from.isConnected) from.focus({ preventScroll: true });
+    });
+    document.getElementById('qmX').addEventListener('click', close);
+    qm.addEventListener('click', e => { if (e.target === qm) close(); });   // clique fora do cartão
+    document.getElementById('qmGo').addEventListener('click', () => setTimeout(close, 0));
+  }
 })();
