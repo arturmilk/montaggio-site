@@ -1,7 +1,7 @@
 /* =========================================================
    MONTAGGIO · script.js
    Sem 
-   7. Loop de scroll (hero, marquee, partida, linha do tempo, CTA)
+   7. Loop de scroll (hero, marquee, CTA) · partida de 60 s e linha do tempo estão em guia.js
    ========================================================= */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -181,32 +181,15 @@
 
   /* ---------- 7. LOOP DE SCROLL ---------- */
   const hero = $('#topo'), giant = $('#giant'), heroCta = $('#heroCta'), sticker = $('#sticker'), heroP = $('#heroP');
-  const match = $('#partida'), matchPin = $('#matchPin'), hand = $('#hand'), clock = $('#clock'), ph = $('#ph');
-  const caps = $$('.gc'), stages = $$('.sg'), lives = $$('#lives i'), score = $('#score'), tLeft = $('#tLeft'), stage = $('#stage');
-  const tl = $('#tl'), tlLine = $('#tlLine');
   const b1 = $('#b1'), b2 = $('#b2'), cta = $('#contato');
 
-  /* altura do palco do celular → usada na queda dos itens (CSS --stage-h) */
-  const setStageH = () => stage.style.setProperty('--stage-h', stage.clientHeight + 'px');
-  setStageH(); addEventListener('resize', setStageH);
-
-  /* cores de fundo da partida: pêssego → lima → rosa → lilás → cobalto → tinta */
-  const sky = [[0,[255,217,168]],[.2,[212,255,58]],[.4,[255,183,213]],[.6,[169,180,255]],[.8,[42,60,255]],[1,[18,18,18]]];
-  const mix = (a, b, t) => a.map((v, i) => Math.round(lerp(v, b[i], t)));
-  const skyAt = p => {
-    for (let i = 0; i < sky.length - 1; i++) if (p <= sky[i + 1][0]) return mix(sky[i][1], sky[i + 1][1], (p - sky[i][0]) / (sky[i + 1][0] - sky[i][0]));
-    return sky[sky.length - 1][1];
-  };
-  /* vidas acesas por etapa (a etapa 3 é "jogou": gasta vidas) */
-  const livesAt = [1, 1, 1, 4, 2, 2, 0];
-
-  const cur = { hero: 0, match: 0 };
-  let lastStep = -1, last = performance.now(), running = false;
+  const cur = { hero: 0 };
+  let last = performance.now(), running = false;
 
   function frame(now) {
     const dt = Math.min((now - last) / 1000, .1); last = now;
     const k = reduce ? 1 : 1 - Math.exp(-dt * 9);   /* suavização independente de FPS */
-    const t = { hero: prog(hero), match: prog(match) };
+    const t = { hero: prog(hero) };
     let moving = false;
     for (const key in cur) {
       cur[key] += (t[key] - cur[key]) * k;
@@ -226,32 +209,6 @@
     heroCta.style.visibility = fade < .02 ? 'hidden' : '';   /* tira os botões invisíveis do foco/toque */
     heroP.style.opacity = 1 - eOut(range(h, .15, .65));
     sticker.style.opacity = 1 - range(h, .55, .95);
-
-    /* partida de 60 s */
-    const p = range(cur.match, .02, .98);
-    const c = skyAt(p), lum = c[0] * .299 + c[1] * .587 + c[2] * .114;
-    matchPin.style.backgroundColor = `rgb(${c})`;
-    matchPin.style.color = lum < 120 ? '#f3eee4' : '#121212';
-    const secs = Math.round(p * 60);
-    clock.innerHTML = `${String(secs).padStart(2, '0')}<small>s</small>`;
-    tLeft.textContent = `${60 - secs} s`;
-    const step = clamp(Math.floor(p * caps.length), 0, caps.length - 1);
-    if (step !== lastStep) {
-      lastStep = step;
-      caps.forEach((e, i) => e.classList.toggle('on', i === step));
-      stages.forEach((e, i) => e.classList.toggle('on', i === step));
-      lives.forEach((e, i) => e.classList.toggle('on', i < livesAt[step]));
-    }
-    score.textContent = Math.round(eOut(range(p, 3 / 7, 5 / 7)) * 2480).toLocaleString('pt-BR');
-    /* ponteiro: uma volta completa = 60 s */
-    hand.style.transform = `rotate(${p * 360}deg)`;
-    if (!reduce) {
-      ph.style.transform = `translateY(${lerp(20, -10, Math.sin(p * Math.PI))}px) rotate(${lerp(-2, 2, p)}deg)`;
-    }
-
-    /* linha do tempo: a linha laranja cresce com o scroll */
-    const tr = tl.getBoundingClientRect();
-    tlLine.style.transform = `scaleY(${clamp((innerHeight * .7 - tr.top) / tr.height)})`;
 
     /* CTA: bolhas em parallax */
     if (!reduce) {

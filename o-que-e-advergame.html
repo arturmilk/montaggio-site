@@ -80,7 +80,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261205a">
+<link rel="stylesheet" href="style.css?v=20261207b">
 </head>
 <body class="faq-page">
 
@@ -166,14 +166,19 @@
     <p>Na prática, eles se misturam. O modelo da Montaggio, por exemplo, é um advergame (o jogo é da marca) com gamificação (cada compra vale uma vida, e os pontos viram prêmio).</p>
 
     <h2 id="exemplos">Exemplos de advergames famosos</h2>
-    <ul>
-      <li><b>Kool-Aid Man (1983, Atari 2600).</b> Um dos primeiros jogos de console estrelados pelo mascote de uma marca.</li>
-      <li><b>Chex Quest (1996, PC).</b> Distribuído em CD dentro das caixas do cereal Chex. Ganhou fãs por conta própria.</li>
-      <li><b>Pepsiman (1999, PlayStation).</b> Jogo de corrida da Pepsi lançado no Japão. Virou cult pelo humor.</li>
-      <li><b>Moorhuhn (1999, PC).</b> Criado como ação promocional da Johnnie Walker na Alemanha. Virou fenômeno de downloads.</li>
-      <li><b>Sneak King (2006, Xbox).</b> Vendido junto com refeições do Burger King. Mostrou que um advergame pode ser produto.</li>
-      <li><b>Tap The Tap (2019, Brasil).</b> Advergame desenvolvido para a cervejaria paulistana Let's Beer, estudado por pesquisadores da ESPM como caso de jogo usado para promover o consumo de um produto.</li>
-    </ul>
+    <ol class="tl" id="tl">
+      <li class="tl-line" id="tlLine" aria-hidden="true"></li>
+      <li class="tl-i"><span class="tl-y">1983</span><div><h3>Kool-Aid Man <small class="mono">Atari 2600</small></h3><p>Um dos primeiros jogos de console estrelados pelo mascote de uma marca.</p></div></li>
+      <li class="tl-i"><span class="tl-y">1996</span><div><h3>Chex Quest <small class="mono">PC</small></h3><p>Distribuído em CD dentro das caixas do cereal Chex. Ganhou fãs por conta própria.</p></div></li>
+      <li class="tl-i"><span class="tl-y">1999</span><div><h3>Pepsiman <small class="mono">PlayStation</small></h3><p>Jogo de corrida da Pepsi lançado no Japão. Virou cult pelo humor.</p></div></li>
+      <li class="tl-i"><span class="tl-y">1999</span><div><h3>Moorhuhn <small class="mono">PC</small></h3><p>Criado como ação promocional da Johnnie Walker na Alemanha. Virou fenômeno de downloads.</p></div></li>
+      <li class="tl-i"><span class="tl-y">2006</span><div><h3>Sneak King <small class="mono">Xbox</small></h3><p>Vendido junto com refeições do Burger King. Mostrou que um advergame pode ser produto.</p></div></li>
+      <li class="tl-i"><span class="tl-y">2010+</span><div><h3>HTML5, celular e redes</h3><p>O jogo passa a abrir pelo navegador. Para distribuir, basta um link ou um QR no balcão.</p></div></li>
+      <li class="tl-i"><span class="tl-y">2019</span><div><h3>Tap The Tap <small class="mono">Brasil</small></h3><p>Advergame desenvolvido para a cervejaria paulistana Let's Beer, estudado por pesquisadores da ESPM como caso de jogo usado para promover o consumo de um produto.</p></div></li>
+    </ol>
+    <blockquote class="lesson">
+      <p>Os advergames lembrados até hoje eram, antes de tudo, bons jogos. <b>Um bom jogo vem antes do anúncio.</b> Jogo fraco com muita marca vira só um anúncio mais longo.</p>
+    </blockquote>
     <p class="src">Fonte do caso brasileiro: <a href="https://revistageminis.ufscar.br/index.php/geminis/article/view/479" target="_blank" rel="noopener">Mastrocola e Neves, “Tap The Tap: um estudo de caso de advergame brasileiro”, Revista GEMInIS (UFSCar), 2019</a></p>
     <p>Para ver como marcas atuais ligam jogo, compra e prêmio, veja os <a href="index.html#cases">cases da Coppola Winery e da DiGiorno</a> na página inicial.</p>
 
@@ -192,6 +197,79 @@
       <li><b>Prêmio:</b> quem bate a meta ou fica no topo troca os pontos por um produto da casa.</li>
     </ol>
     <p>O cliente para, joga, mostra para quem está do lado e volta outro dia para buscar o prêmio. No bar e na lanchonete a regra é a mesma; para esse setor há um guia próprio: <a href="como-fidelizar-clientes-bar.html">como fazer o cliente voltar</a>.</p>
+
+    <article class="example" aria-labelledby="ex-h">
+      <p class="mono ex-tag">Exemplo ilustrativo · um pet shop</p>
+      <h3 id="ex-h">Para ganhar um banho grátis para o cachorro, o cliente vai precisar de umas 7 vidas.</h3>
+      <div class="ex-grid">
+        <p>O pet shop define a regra: a primeira vida é por conta da casa, e cada pacote de petisco comprado vale mais uma. O prêmio sai para quem fizer uma pontuação alta ou terminar a semana no top 3 do ranking. Quase ninguém chega lá na primeira partida, então o cliente volta para tentar de novo.</p>
+        <ul class="ex-rules">
+          <li><span class="mono">Você escolhe</span> se a primeira vida é por conta da casa e quais produtos liberam mais vidas</li>
+          <li><span class="mono">Você escolhe</span> a meta de pontos ou a posição no ranking</li>
+          <li><span class="mono">Você escolhe</span> o prêmio e o prazo da campanha</li>
+        </ul>
+      </div>
+      <p class="ex-note">No bar, a mesma regra funciona com a cerveja. Campanhas com bebida alcoólica são só para maiores de 18 anos, e promoções com prêmio têm regras próprias. <a href="index.html#responsavel">Veja nossos cuidados</a>.</p>
+    </article>
+  </div>
+
+<!-- =========================================================
+     UMA PARTIDA DE 60 SEGUNDOS (sticky guiada pelo scroll · guia.js)
+     Os textos de cada etapa estão em .gc (legenda) e .sg (tela do celular)
+     ========================================================= -->
+<section class="match" id="partida" aria-labelledby="match-h">
+  <div class="pin" id="matchPin">
+    <!-- relógio de 60 s: ponteiro nasce no centro da tela; marcas de 12, 3, 6 e 9 nas bordas -->
+    <div class="dial" id="dial" aria-hidden="true">
+      <b class="mk mk-12"></b><b class="mk mk-3"></b><b class="mk mk-6"></b><b class="mk mk-9"></b>
+      <div class="hand" id="hand"></div>
+      <i class="hub"></i>
+    </div>
+    <div class="wrap match-grid">
+      <div class="match-text">
+        <h2 class="mono match-title" id="match-h">Uma partida de 60 segundos · exemplo ilustrativo</h2>
+        <div class="clock" id="clock" aria-hidden="true">00<small>s</small></div>
+        <div class="match-cap" id="matchCap" aria-live="polite">
+          <div class="gc on"><b>Viu o QR, ganhou uma vida.</b><span>No balcão, na vitrine, na embalagem ou no cupom. A primeira partida pode ser por conta da casa.</span></div>
+          <div class="gc"><b>Escaneou e já está jogando.</b><span>Abre no navegador do celular. Sem app, sem cadastro, sem espera.</span></div>
+          <div class="gc"><b>Entendeu em 5 segundos.</b><span>Uma regra só, mostrada por imagem: toque e pegue o que cai.</span></div>
+          <div class="gc"><b>Jogou. Quis mais uma.</b><span>A partida é curta e acelera aos poucos. Acabou a vida? Cada compra vale mais uma.</span></div>
+          <div class="gc"><b>Bateu o recorde.</b><span>Subiu no ranking da semana e ficou perto do prêmio.</span></div>
+          <div class="gc"><b>Chamou os amigos.</b><span>Mandou o desafio no grupo. Quem está na fila também quer jogar.</span></div>
+          <div class="gc"><b>Voltou para trocar.</b><span>Pontos viram prêmio no balcão. E a próxima visita já tem motivo.</span></div>
+        </div>
+      </div>
+
+      <div class="ph" id="ph" aria-hidden="true">
+        <div class="ph-screen">
+          <div class="ph-head">
+            <b>Sua marca aqui</b>
+            <span class="ph-score"><span id="score">0</span> pts</span>
+          </div>
+          <div class="ph-lives" id="lives"><i></i><i></i><i></i><i></i></div>
+
+          <!-- Palco: uma tela por etapa -->
+          <div class="stage" id="stage">
+            <div class="sg on sg-life"><span class="mono">Vida liberada</span><b>+1 vida</b></div>
+            <div class="sg sg-qr">
+              <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM9 3h2v2H9zM8 6h3v2H8zM12 5h1v3h-1zM0 8h2v2H0zM3 8h3v1H3zM2 10h3v2H2zM6 10h3v2H6zM10 9h3v2h-3zM14 8h2v3h-2zM17 8h4v2h-4zM18 11h3v2h-3zM13 12h4v2h-4zM8 13h3v3H8zM12 15h2v2h-2zM15 15h3v2h-3zM19 15h2v4h-2zM8 18h4v3H8zM13 18h4v2h-4zM16 20h3v1h-3z"/></svg>
+              <span class="mono">Aponte a câmera</span>
+            </div>
+            <div class="sg sg-tut"><span class="tap"></span><b>Toque e pegue<br>o que cai</b></div>
+            <div class="sg sg-play"><i class="it a"></i><i class="it b"></i><i class="it c"></i><i class="it d"></i><span class="catcher"></span></div>
+            <div class="sg sg-rec"><span class="mono">Novo recorde</span><b>2º</b><span>no ranking da semana</span></div>
+            <div class="sg sg-share"><span class="bubble">Duvido você passar de mim 😎</span><span class="bubble me">Hoje à noite eu passo</span></div>
+            <div class="sg sg-prize"><span class="mono">Meta atingida</span><b>Banho grátis</b><span>Mostre esta tela no balcão</span></div>
+          </div>
+
+          <div class="ph-foot"><span>Partida</span><span id="tLeft">60 s</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div class="wrap">
 
     <h2 id="como-fazer">Como fazer um advergame, passo a passo</h2>
     <ol class="list">
@@ -249,5 +327,6 @@
     <a href="index.html">Voltar ao início ↑</a>
   </div>
 </footer>
+<script src="guia.js?v=20261207b" defer></script>
 </body>
 </html>
