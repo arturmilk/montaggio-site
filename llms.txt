@@ -31,7 +31,7 @@ A Montaggio Games, de Porto Velho (RO), cria advergames sob medida para o varejo
 - Público: pequenos negócios e varejo do comércio físico (padaria, pet shop, farmácia, conveniência, loja de rua); bares e lanchonetes também atendidos.
 - Tecnologia: HTML5, mobile-first, distribuído por link, QR code ou totem.
 - Preço: sob proposta; não há tabela pública.
-- Cuidados legais: campanhas com prêmio podem estar sujeitas à Lei 5.768/1971; bebida alcoólica segue o CONAR (só para adultos). A Montaggio informa os cuidados, mas não presta assessoria jurídica.
+- Cuidados legais: campanhas com prêmio podem estar sujeitas à Lei 5.768/1971; bebida alcoólica segue o CONAR (só para adultos). Em farmácia, o produto participante não pode ser medicamento (regras da Anvisa sobre propaganda). A Montaggio informa os cuidados, mas não presta assessoria jurídica.
 - Tabacaria não é atendida (Lei 9.294/1996).
 - Instagram: https://www.instagram.com/montaggio_/
 - Não tem relação com outras empresas que usam o nome "Montaggio" em outros setores (engenharia, móveis, eventos).
